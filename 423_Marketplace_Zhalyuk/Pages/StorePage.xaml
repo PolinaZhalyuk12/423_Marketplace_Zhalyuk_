@@ -192,9 +192,8 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <!-- Если товары не найдены -->
             <TextBlock x:Name="EmptyText"
-                       Text="По вашему запросу ничего не найдено 💗"
+                       Text="По вашему запросу ничего не найдено"
                        FontSize="16"
                        Foreground="#A18494"
                        HorizontalAlignment="Center"
