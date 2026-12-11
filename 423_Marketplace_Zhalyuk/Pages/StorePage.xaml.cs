@@ -1,20 +1,17 @@
-
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Globalization;
 using System.Linq;
+using System.Data.Entity;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace _423_Marketplace_Zhalyuk.Pages
 {
     public partial class StorePage : Page
     {
         private List<Product> _allProducts = new List<Product>();
-
-        private readonly Dictionary<int, int> _cart =
-            new Dictionary<int, int>();
 
         private string _selectedCategory = "Все товары";
 
@@ -27,7 +24,7 @@ namespace _423_Marketplace_Zhalyuk.Pages
                 if (!RoleSession.HasRole("Buyer"))
                 {
                     MessageBox.Show(
-                        "Каталог покупателей доступен после входа под ролью Buyer.",
+                        "Каталог доступен только покупателям.",
                         "Нет доступа",
                         MessageBoxButton.OK,
                         MessageBoxImage.Warning);
@@ -60,7 +57,7 @@ namespace _423_Marketplace_Zhalyuk.Pages
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Не удалось загрузить каталог. Проверь подключение к SQL Server.\n\n" + ex.Message,
+                    "Не удалось загрузить каталог.\n\n" + ex.Message,
                     "Ошибка подключения",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
@@ -70,7 +67,10 @@ namespace _423_Marketplace_Zhalyuk.Pages
         // Загрузка категорий
         private void LoadCategories()
         {
-            var names = new List<string> { "Все товары" };
+            var names = new List<string>
+            {
+                "Все товары"
+            };
 
             names.AddRange(
                 _allProducts
@@ -94,14 +94,12 @@ namespace _423_Marketplace_Zhalyuk.Pages
                     Tag = name,
 
                     Background = name == _selectedCategory
-                        ? System.Windows.Media.Brushes.PaleVioletRed
-                        : (System.Windows.Media.Brush)
-                            Application.Current.Resources["SoftPinkBrush"],
+                        ? Brushes.PaleVioletRed
+                        : (Brush)Application.Current.Resources["SoftPinkBrush"],
 
                     Foreground = name == _selectedCategory
-                        ? System.Windows.Media.Brushes.White
-                        : (System.Windows.Media.Brush)
-                            Application.Current.Resources["ForegroundBrush"]
+                        ? Brushes.White
+                        : (Brush)Application.Current.Resources["ForegroundBrush"]
                 };
 
                 button.Click += CategoryButton_Click;
@@ -113,13 +111,18 @@ namespace _423_Marketplace_Zhalyuk.Pages
         // Выбор категории
         private void CategoryButton_Click(object sender, RoutedEventArgs e)
         {
-            _selectedCategory = (string)((Button)sender).Tag;
+            Button button = sender as Button;
+
+            if (button == null)
+                return;
+
+            _selectedCategory = button.Tag.ToString();
 
             LoadCategories();
             ApplyFilters();
         }
 
-        // Поиск
+        // Поиск по названию и описанию
         private void SearchBox_TextChanged(
             object sender,
             TextChangedEventArgs e)
@@ -127,7 +130,7 @@ namespace _423_Marketplace_Zhalyuk.Pages
             ApplyFilters();
         }
 
-        // Изменение цены
+        // Фильтрация по цене
         private void PriceFilter_TextChanged(
             object sender,
             TextChangedEventArgs e)
@@ -144,9 +147,12 @@ namespace _423_Marketplace_Zhalyuk.Pages
                 ApplyFilters();
         }
 
-        // Фильтрация и сортировка товаров
+        // Фильтрация и сортировка
         private void ApplyFilters()
         {
+            if (ProductsItems == null)
+                return;
+
             IEnumerable<Product> query = _allProducts;
 
             // Фильтр по категории
@@ -157,10 +163,8 @@ namespace _423_Marketplace_Zhalyuk.Pages
                     p.Category.Name == _selectedCategory);
             }
 
-            // Поиск по названию и описанию
-            string search = SearchBox == null
-                ? ""
-                : SearchBox.Text.Trim().ToLowerInvariant();
+            // Поиск
+            string search = SearchBox.Text.Trim().ToLowerInvariant();
 
             if (!string.IsNullOrWhiteSpace(search))
             {
@@ -201,7 +205,7 @@ namespace _423_Marketplace_Zhalyuk.Pages
 
             // Сортировка
             string sortMode =
-                (SortComboBox?.SelectedItem as ComboBoxItem)?.Tag?.ToString()
+                (SortComboBox.SelectedItem as ComboBoxItem)?.Tag?.ToString()
                 ?? "NameAsc";
 
             switch (sortMode)
@@ -233,7 +237,7 @@ namespace _423_Marketplace_Zhalyuk.Pages
                     break;
             }
 
-            // Вывод результата
+            // Вывод товаров
             var result = query.ToList();
 
             ProductsItems.ItemsSource = result;
@@ -252,7 +256,6 @@ namespace _423_Marketplace_Zhalyuk.Pages
             RoutedEventArgs e)
         {
             SearchBox.Clear();
-
             MinPriceBox.Clear();
             MaxPriceBox.Clear();
 
@@ -261,87 +264,78 @@ namespace _423_Marketplace_Zhalyuk.Pages
             SortComboBox.SelectedIndex = 0;
 
             LoadCategories();
-
             ApplyFilters();
         }
 
         // Добавление товара в корзину
-        private void AddToCart_Click(object sender, RoutedEventArgs e)
+        private void AddToCart_Click(
+            object sender,
+            RoutedEventArgs e)
         {
-            var product = ((Button)sender).Tag as Product;
+            Button button = sender as Button;
 
-            if (product == null)
+            if (button == null)
                 return;
 
-            int count;
+            int productId = (int)button.Tag;
 
-            _cart.TryGetValue(product.ID, out count);
-
-            if (count >= product.Quantity)
+            try
             {
+                using (var db = new DB_Marketplace_ZhalyukPolinaEntities1())
+                {
+                    var product = db.Product
+                        .FirstOrDefault(p => p.ID == productId);
+
+                    if (product == null)
+                    {
+                        MessageBox.Show("Товар не найден.");
+                        return;
+                    }
+
+                    if (product.Quantity <= 0)
+                    {
+                        MessageBox.Show("Товара нет в наличии.");
+                        return;
+                    }
+
+                    int currentQuantity =
+                        CartService.GetQuantity(productId);
+
+                    if (currentQuantity >= product.Quantity)
+                    {
+                        MessageBox.Show(
+                            "Больше товаров нет в наличии.");
+
+                        return;
+                    }
+
+                    CartService.Add(
+                        productId,
+                        product.Quantity);
+                }
+
                 MessageBox.Show(
-                    "Больше товаров нет в наличии.",
-                    "Корзина",
+                    "Товар добавлен в корзину.",
+                    "Pink Dream Market",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
-
-                return;
             }
-
-            _cart[product.ID] = count + 1;
-
-            MessageBox.Show(
-                "Товар добавлен в корзину 💗",
-                "Pink Dream Market",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Не удалось добавить товар:\n" + ex.Message,
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
         }
 
-        // Просмотр корзины
-        private void CartButton_Click(object sender, RoutedEventArgs e)
+        // Переход в корзину
+        private void CartButton_Click(
+            object sender,
+            RoutedEventArgs e)
         {
-            if (_cart.Count == 0)
-            {
-                MessageBox.Show(
-                    "Корзина пока пуста. Добавь понравившиеся товары!",
-                    "Корзина",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-
-                return;
-            }
-
-            var lines = new List<string>();
-
-            decimal total = 0;
-
-            foreach (var item in _cart)
-            {
-                var product = _allProducts.FirstOrDefault(
-                    p => p.ID == item.Key);
-
-                if (product == null)
-                    continue;
-
-                decimal sum = product.Price * item.Value;
-
-                total += sum;
-
-                lines.Add(
-                    product.Name + " × " +
-                    item.Value + " — " +
-                    sum.ToString("N2") + " ₽");
-            }
-
-            MessageBox.Show(
-                string.Join(Environment.NewLine, lines) +
-                Environment.NewLine +
-                Environment.NewLine +
-                "Итого: " + total.ToString("N2") + " ₽",
-
-                "Твоя корзина",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            NavigationService?.Navigate(new CartPage());
         }
     }
 }
