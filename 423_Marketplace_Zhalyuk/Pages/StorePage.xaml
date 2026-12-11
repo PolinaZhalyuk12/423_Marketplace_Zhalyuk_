@@ -7,7 +7,6 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="34,24,34,30">
 
-            <!-- Заголовок и поиск -->
             <Grid Margin="0,0,0,18">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -19,11 +18,6 @@
                     <TextBlock Text="Каталог товаров"
                                FontSize="25"
                                FontWeight="Bold"/>
-
-                    <TextBlock x:Name="ResultCountText"
-                               Text="Подбираем для тебя самое интересное"
-                               Foreground="#A18494"
-                               Margin="0,4,0,0"/>
                 </StackPanel>
 
                 <TextBox x:Name="SearchBox"
@@ -41,11 +35,9 @@
                         Click="CartButton_Click"/>
             </Grid>
 
-            <!-- Категории -->
             <WrapPanel x:Name="CategoryPanel"
                        Margin="0,0,0,10"/>
 
-            <!-- Фильтры и сортировка -->
             <WrapPanel Margin="0,0,0,16"
                        VerticalAlignment="Center">
 
@@ -93,16 +85,13 @@
 
                     </ComboBox>
                 </StackPanel>
-
                 <Button Content="Сбросить фильтры"
                         Height="34"
                         Padding="12,4"
-                        Margin="0,21,0,8"
                         Click="ResetFilters_Click"/>
 
             </WrapPanel>
 
-            <!-- Карточки товаров -->
             <ItemsControl x:Name="ProductsItems">
 
                 <ItemsControl.ItemsPanel>
@@ -195,9 +184,8 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <!-- Если товары не найдены -->
             <TextBlock x:Name="EmptyText"
-                       Text="По вашему запросу ничего не найдено 💗"
+                       Text="По вашему запросу ничего не найдено"
                        FontSize="16"
                        Foreground="#A18494"
                        HorizontalAlignment="Center"

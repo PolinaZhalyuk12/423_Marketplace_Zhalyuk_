@@ -1,11 +1,45 @@
-﻿<Window x:Class="_423_Marketplace_Zhalyuk.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-Title="Pink Dream Market" Height="780" Width="1280" MinHeight="650" MinWidth="980" WindowStartupLocation="CenterScreen" Background="{DynamicResource BackgroundBrush}" Loaded="Window_Loaded" Closing="Window_Closing">
-<Grid><Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="*"/><RowDefinition Height="30"/></Grid.RowDefinitions>
-<Border Grid.Row="0" Background="{DynamicResource InputBgBrush}" BorderBrush="#F1DCE6" BorderThickness="0,0,0,1"><Grid Margin="28,0"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-<StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Border Width="42" Height="42" CornerRadius="14" Background="#FCE8F0"><TextBlock Text="♡" FontSize="29" Foreground="#C76D9B" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Margin="12,0,0,0" VerticalAlignment="Center"><TextBlock Text="PINK DREAM" FontSize="19" FontWeight="Bold" Foreground="#B95F8C"/><TextBlock Text="MARKETPLACE" FontSize="9" Foreground="#A98B9D"/></StackPanel></StackPanel>
-<TextBlock Grid.Column="1" Text="Маленькие радости каждый день ✨" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-<StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="BtnBack" Content="← Назад" Width="100" Click="BtnBack_Click"/><Button x:Name="BtnLogout" Content="Выйти" Width="85" Click="BtnLogout_Click"/><Button x:Name="BtnTheme" Content="☼ Тема" Width="100" Click="BtnTheme_Click"/></StackPanel>
-</Grid></Border>
-<Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Background="{DynamicResource BackgroundBrush}"/>
-<TextBlock x:Name="DateTimeNow" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,22,0" FontSize="11" Foreground="#A98B9D"/>
-</Grid></Window>
+﻿<Window x:Class="_423_Marketplace_Zhalyuk.MainWindow" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pink Dream Market" Height="780" Width="1280" MinHeight="650" MinWidth="980" 
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource BackgroundBrush}" 
+        Loaded="Window_Loaded" Closing="Window_Closing">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="76"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource InputBgBrush}" BorderBrush="#F1DCE6" BorderThickness="0,0,0,1">
+            <Grid Margin="28,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="PINK DREAM" FontSize="19" FontWeight="Bold" Foreground="#B95F8C"/>
+                        <TextBlock Text="MARKETPLACE" FontSize="9" Foreground="#A98B9D"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1" Text="Маленькие радости каждый день" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnBack" Content="← Назад" Width="100" Click="BtnBack_Click"/>
+                    <Button x:Name="BtnLogout" Content="Выйти" Width="85" Click="BtnLogout_Click"/>
+                    <Button x:Name="BtnTheme" Content="☼ Тема" Width="100" Click="BtnTheme_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Background="{DynamicResource BackgroundBrush}"/>
+
+        <TextBlock x:Name="DateTimeNow" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,22,0" FontSize="11" Foreground="#A98B9D"/>
+    </Grid>
+</Window>
