@@ -5,18 +5,22 @@
       Background="{DynamicResource BackgroundBrush}">
 
     <Grid>
-        <Border Background="{DynamicResource InputBgBrush}" 
-                CornerRadius="10" 
+        <Border Background="{DynamicResource CardBrush}" 
+                CornerRadius="15" 
                 Padding="40" 
-                Width="400"
+                Width="420"
                 HorizontalAlignment="Center" 
-                VerticalAlignment="Center">
+                VerticalAlignment="Center"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1">
 
             <StackPanel>
                 <TextBlock Text="Авторизация" FontSize="32" FontWeight="Bold"
-                           HorizontalAlignment="Center" Margin="0,0,0,30"/>
+                           HorizontalAlignment="Center" Margin="0,0,0,30"
+                           Foreground="{DynamicResource ForegroundBrush}"/>
 
-                <Label x:Name="labelLogin" Content="Введите логин" />
+                <Label x:Name="labelLogin" Content="Введите логин" 
+                       Foreground="{DynamicResource ForegroundBrush}"/>
                 <Grid>
                     <TextBox x:Name="TextBoxLogin" ToolTip="Введите логин" TextChanged="TextBoxLogin_TextChanged"/>
                     <TextBlock x:Name="txtHintLogin" Text="Введите логин"
@@ -25,7 +29,8 @@
                                IsHitTestVisible="False" MouseLeftButtonUp="txtHintLogin_MouseLeftButtonUp"/>
                 </Grid>
 
-                <Label x:Name="labelPass" Content="Введите пароль" />
+                <Label x:Name="labelPass" Content="Введите пароль" 
+                       Foreground="{DynamicResource ForegroundBrush}"/>
                 <Grid>
                     <PasswordBox x:Name="PasswordBox" ToolTip="Введите пароль" PasswordChanged="PasswordBox_PasswordChanged"/>
                     <TextBlock x:Name="txtHintPass" Text="Введите пароль"

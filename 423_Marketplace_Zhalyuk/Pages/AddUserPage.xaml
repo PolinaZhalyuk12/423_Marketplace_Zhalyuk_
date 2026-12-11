@@ -40,9 +40,25 @@
         <TextBox   Grid.Row="4" Grid.Column="1" x:Name="TBEmail"
                    Text="{Binding Email}" Margin="5" ToolTip="Введите email"/>
 
-        <TextBlock Grid.Row="5" Grid.Column="0" Text="Фото (путь)" FontSize="16" Margin="5"/>
-        <TextBox   Grid.Row="5" Grid.Column="1" x:Name="TBPhoto"
-                   Text="{Binding Photo}" Margin="5" ToolTip="Путь к фото"/>
+        <!-- БЛОК ФОТОГРАФИИ -->
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="Фотография" FontSize="16" Margin="5" VerticalAlignment="Top"/>
+
+        <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" Margin="5">
+            <!-- Скрытый TextBox для сохранения пути (привязка к модели) -->
+            <TextBox x:Name="TBPhoto" Text="{Binding Photo}" Visibility="Collapsed"/>
+
+            <!-- Превью фото -->
+            <Border Width="120" Height="160" Background="{DynamicResource SoftPinkBrush}" CornerRadius="10" Margin="0,0,15,0" ClipToBounds="True">
+                <Image x:Name="PhotoPreview" Stretch="UniformToFill" Source="/res/default.png"/>
+            </Border>
+
+            <!-- Кнопки управления -->
+            <StackPanel VerticalAlignment="Center">
+                <Button Content="Выбрать фотографию" Width="170" Margin="0,0,0,10" Click="SelectPhoto_Click"/>
+                <Button Content="Убрать фотографию" Width="170" Click="RemovePhoto_Click"/>
+                <TextBlock Text="Стандартная фотография" FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="0,10,0,0" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </StackPanel>
 
         <StackPanel Grid.Row="6" Grid.ColumnSpan="2" Orientation="Horizontal"
                     HorizontalAlignment="Center" Margin="0,20,0,0">

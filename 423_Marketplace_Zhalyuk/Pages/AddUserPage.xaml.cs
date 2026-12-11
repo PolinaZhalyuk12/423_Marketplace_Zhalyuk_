@@ -4,12 +4,16 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
+using System.IO;
+using Microsoft.Win32; 
 
 namespace _423_Marketplace_Zhalyuk.Pages
 {
     public partial class AddUserPage : Page
     {
         private User _currentUser = new User();
+        private string _selectedPhotoPath = "";
 
         public AddUserPage(User selectedUser)
         {
@@ -33,6 +37,16 @@ namespace _423_Marketplace_Zhalyuk.Pages
             }
 
             DataContext = _currentUser;
+
+            if (!string.IsNullOrEmpty(_currentUser.Photo))
+            {
+                _selectedPhotoPath = _currentUser.Photo;
+                try
+                {
+                    PhotoPreview.Source = new BitmapImage(new Uri(_currentUser.Photo, UriKind.RelativeOrAbsolute));
+                }
+                catch { /* Если файл не найден, оставляем стандартную */ }
+            }
         }
 
         public static string GetHash(string password)
@@ -43,6 +57,32 @@ namespace _423_Marketplace_Zhalyuk.Pages
                     .ComputeHash(Encoding.UTF8.GetBytes(password))
                     .Select(x => x.ToString("X2")));
             }
+        }
+
+        private void SelectPhoto_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Title = "Выберите фотографию";
+            openFileDialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+
+            if (openFileDialog.ShowDialog() == true)
+            {
+                _selectedPhotoPath = openFileDialog.FileName;
+
+                BitmapImage bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.UriSource = new Uri(_selectedPhotoPath, UriKind.Absolute);
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.EndInit();
+
+                PhotoPreview.Source = bitmap;
+            }
+        }
+
+        private void RemovePhoto_Click(object sender, RoutedEventArgs e)
+        {
+            _selectedPhotoPath = "";
+            PhotoPreview.Source = new BitmapImage(new Uri("/res/default.png", UriKind.Relative));
         }
 
         private void ButtonSave_Click(object sender, RoutedEventArgs e)
@@ -65,10 +105,28 @@ namespace _423_Marketplace_Zhalyuk.Pages
             _currentUser.RoleID = ((Role)cmbRole.SelectedItem).ID;
             _currentUser.Role = null;
 
-            if (!string.IsNullOrWhiteSpace(TBPass.Text) &&
-                TBPass.Text.Length >= 6)
+            if (!string.IsNullOrWhiteSpace(TBPass.Text) && TBPass.Text.Length >= 6)
             {
                 _currentUser.Password = GetHash(TBPass.Text);
+            }
+
+            if (!string.IsNullOrEmpty(_selectedPhotoPath) && File.Exists(_selectedPhotoPath))
+            {
+                string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
+                if (!Directory.Exists(imagesFolder))
+                    Directory.CreateDirectory(imagesFolder);
+
+                string fileName = Guid.NewGuid().ToString() + Path.GetExtension(_selectedPhotoPath);
+                string destPath = Path.Combine(imagesFolder, fileName);
+
+                if (_selectedPhotoPath != destPath)
+                    File.Copy(_selectedPhotoPath, destPath, true);
+
+                _currentUser.Photo = "/Images/" + fileName;
+            }
+            else
+            {
+                _currentUser.Photo = null; 
             }
 
             try
@@ -103,6 +161,8 @@ namespace _423_Marketplace_Zhalyuk.Pages
             TBEmail.Text = "";
             TBPhoto.Text = "";
             cmbRole.SelectedItem = null;
+            _selectedPhotoPath = "";
+            PhotoPreview.Source = new BitmapImage(new Uri("/res/default.png", UriKind.Relative));
         }
     }
 }

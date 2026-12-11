@@ -16,18 +16,19 @@
             <TextBlock Text="Кабинет продавца"
                        FontSize="28"
                        FontWeight="Bold"
-                       Foreground="#B95F8C"/>
+                       Foreground="{DynamicResource PrimaryBrush}"/>
 
             <TextBlock x:Name="WelcomeText"
                        FontSize="14"
+                       Foreground="{DynamicResource MutedBrush}"
                        Margin="0,6,0,0"/>
         </StackPanel>
 
         <!-- Вкладки -->
-        <TabControl Grid.Row="1">
+        <TabControl Grid.Row="1" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderBrush}">
 
             <!-- МОИ ТОВАРЫ -->
-            <TabItem Header="Мои товары">
+            <TabItem Header="Мои товары" Foreground="{DynamicResource ForegroundBrush}">
                 <Grid Margin="12">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -36,42 +37,31 @@
                     </Grid.RowDefinitions>
 
                     <!-- Фильтры -->
-                    <WrapPanel Grid.Row="0" Margin="0,0,0,12">
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
 
-                        <StackPanel Width="170" Margin="4">
-                            <TextBlock Text="Поиск товара" Margin="0,0,0,4"/>
-                            <TextBox x:Name="SearchBox"
-                                     Height="30"
-                                     TextChanged="SearchBox_TextChanged"/>
+                        <StackPanel Width="170" Margin="0,0,10,0" VerticalAlignment="Bottom">
+                            <TextBlock Text="Поиск товара" Foreground="{DynamicResource ForegroundBrush}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="SearchBox" Height="30" TextChanged="SearchBox_TextChanged"/>
                         </StackPanel>
 
-                        <StackPanel Width="155" Margin="4">
-                            <TextBlock Text="Категория" Margin="0,0,0,4"/>
-                            <ComboBox x:Name="CategoryComboBox"
-                                      Height="30"
-                                      SelectionChanged="CategoryComboBox_SelectionChanged"/>
+                        <StackPanel Width="155" Margin="0,0,10,0" VerticalAlignment="Bottom">
+                            <TextBlock Text="Категория" Foreground="{DynamicResource ForegroundBrush}" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CategoryComboBox" Height="30" SelectionChanged="CategoryComboBox_SelectionChanged"/>
                         </StackPanel>
 
-                        <StackPanel Width="100" Margin="4">
-                            <TextBlock Text="Цена от" Margin="0,0,0,4"/>
-                            <TextBox x:Name="MinPriceBox"
-                                     Height="30"
-                                     TextChanged="PriceFilter_TextChanged"/>
+                        <StackPanel Width="100" Margin="0,0,10,0" VerticalAlignment="Bottom">
+                            <TextBlock Text="Цена от" Foreground="{DynamicResource ForegroundBrush}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="MinPriceBox" Height="30" TextChanged="PriceFilter_TextChanged"/>
                         </StackPanel>
 
-                        <StackPanel Width="100" Margin="4">
-                            <TextBlock Text="Цена до" Margin="0,0,0,4"/>
-                            <TextBox x:Name="MaxPriceBox"
-                                     Height="30"
-                                     TextChanged="PriceFilter_TextChanged"/>
+                        <StackPanel Width="100" Margin="0,0,10,0" VerticalAlignment="Bottom">
+                            <TextBlock Text="Цена до" Foreground="{DynamicResource ForegroundBrush}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="MaxPriceBox" Height="30" TextChanged="PriceFilter_TextChanged"/>
                         </StackPanel>
 
-                        <StackPanel Width="180" Margin="4">
-                            <TextBlock Text="Сортировка" Margin="0,0,0,4"/>
-                            <ComboBox x:Name="SortComboBox"
-                                      Height="30"
-                                      SelectedIndex="0"
-                                      SelectionChanged="SortComboBox_SelectionChanged">
+                        <StackPanel Width="180" VerticalAlignment="Bottom">
+                            <TextBlock Text="Сортировка" Foreground="{DynamicResource ForegroundBrush}" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="SortComboBox" Height="30" SelectedIndex="0" SelectionChanged="SortComboBox_SelectionChanged">
                                 <ComboBoxItem Content="Без сортировки" Tag="None"/>
                                 <ComboBoxItem Content="Название А–Я" Tag="NameAsc"/>
                                 <ComboBoxItem Content="Название Я–А" Tag="NameDesc"/>
@@ -82,7 +72,7 @@
                             </ComboBox>
                         </StackPanel>
 
-                    </WrapPanel>
+                    </StackPanel>
 
                     <!-- Таблица товаров -->
                     <DataGrid x:Name="ProductsGrid"
@@ -91,31 +81,28 @@
                               IsReadOnly="True"
                               CanUserAddRows="False"
                               SelectionMode="Extended"
+                              Background="{DynamicResource CardBrush}"
+                              Foreground="{DynamicResource ForegroundBrush}"
+                              RowBackground="{DynamicResource CardBrush}"
+                              AlternatingRowBackground="{DynamicResource TableAltBrush}"
+                              BorderBrush="{DynamicResource BorderBrush}"
+                              HorizontalGridLinesBrush="{DynamicResource BorderBrush}"
+                              GridLinesVisibility="Horizontal"
                               Margin="0,0,0,12">
 
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Название"
-                                                Binding="{Binding Name}"
-                                                Width="*"/>
-
-                            <DataGridTextColumn Header="Категория"
-                                                Binding="{Binding Category.Name}"
-                                                Width="180"/>
-
-                            <DataGridTextColumn Header="Цена"
-                                                Binding="{Binding Price, StringFormat=N2}"
-                                                Width="110"/>
-
-                            <DataGridTextColumn Header="Остаток"
-                                                Binding="{Binding Quantity}"
-                                                Width="90"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Категория" Binding="{Binding Category.Name}" Width="180"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat=N2}" Width="110"/>
+                            <DataGridTextColumn Header="Остаток" Binding="{Binding Quantity}" Width="90"/>
 
                             <DataGridTemplateColumn Header="Действие" Width="130">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button Content="Изменить"
                                                 Click="Edit_Click"
-                                                Padding="8,4"/>
+                                                Padding="8,4"
+                                                Height="28"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
@@ -123,26 +110,15 @@
                     </DataGrid>
 
                     <!-- Кнопки товаров -->
-                    <StackPanel Grid.Row="2"
-                                Orientation="Horizontal"
-                                HorizontalAlignment="Center">
-
-                        <Button Content="＋ Добавить товар"
-                                Width="160"
-                                Margin="5"
-                                Click="Add_Click"/>
-
-                        <Button Content="Удалить выбранные"
-                                Width="160"
-                                Margin="5"
-                                Click="Delete_Click"/>
-
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button Content="＋ Добавить товар" Width="160" Margin="5" Click="Add_Click"/>
+                        <Button Content="Удалить выбранные" Width="160" Margin="5" Click="Delete_Click"/>
                     </StackPanel>
                 </Grid>
             </TabItem>
 
             <!-- МОИ ЗАКАЗЫ -->
-            <TabItem Header="Мои заказы">
+            <TabItem Header="Мои заказы" Foreground="{DynamicResource ForegroundBrush}">
                 <Grid Margin="12">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -154,10 +130,10 @@
                         <TextBlock Text="Заказы с вашими товарами"
                                    FontSize="19"
                                    FontWeight="SemiBold"
-                                   Foreground="#B95F8C"/>
+                                   Foreground="{DynamicResource PrimaryBrush}"/>
 
                         <TextBlock Text="Здесь отображаются только позиции, принадлежащие вам."
-                                   Foreground="#A18494"
+                                   Foreground="{DynamicResource MutedBrush}"
                                    Margin="0,4,0,0"/>
                     </StackPanel>
 
@@ -169,68 +145,36 @@
                               CanUserAddRows="False"
                               SelectionMode="Single"
                               SelectionChanged="OrdersGrid_SelectionChanged"
+                              Background="{DynamicResource CardBrush}"
+                              Foreground="{DynamicResource ForegroundBrush}"
+                              RowBackground="{DynamicResource CardBrush}"
+                              AlternatingRowBackground="{DynamicResource TableAltBrush}"
+                              BorderBrush="{DynamicResource BorderBrush}"
+                              HorizontalGridLinesBrush="{DynamicResource BorderBrush}"
+                              GridLinesVisibility="Horizontal"
                               Margin="0,0,0,12">
 
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="№ заказа"
-                                                Binding="{Binding OrderID}"
-                                                Width="75"/>
-
-                            <DataGridTextColumn Header="Дата"
-                                                Binding="{Binding OrderDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}"
-                                                Width="140"/>
-
-                            <DataGridTextColumn Header="Покупатель"
-                                                Binding="{Binding BuyerName}"
-                                                Width="150"/>
-
-                            <DataGridTextColumn Header="Товар"
-                                                Binding="{Binding ProductName}"
-                                                Width="*"/>
-
-                            <DataGridTextColumn Header="Количество"
-                                                Binding="{Binding Quantity}"
-                                                Width="90"/>
-
-                            <DataGridTextColumn Header="Цена"
-                                                Binding="{Binding PriceAtPurchase, StringFormat=N2}"
-                                                Width="100"/>
-
-                            <DataGridTextColumn Header="Сумма"
-                                                Binding="{Binding LineTotal, StringFormat=N2}"
-                                                Width="110"/>
-
-                            <DataGridTextColumn Header="Статус"
-                                                Binding="{Binding StatusName}"
-                                                Width="130"/>
+                            <DataGridTextColumn Header="№ заказа" Binding="{Binding OrderID}" Width="75"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="140"/>
+                            <DataGridTextColumn Header="Покупатель" Binding="{Binding BuyerName}" Width="150"/>
+                            <DataGridTextColumn Header="Товар" Binding="{Binding ProductName}" Width="*"/>
+                            <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="90"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding PriceAtPurchase, StringFormat=N2}" Width="100"/>
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding LineTotal, StringFormat=N2}" Width="110"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="130"/>
                         </DataGrid.Columns>
                     </DataGrid>
 
                     <!-- Управление заказом -->
-                    <WrapPanel Grid.Row="2"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center">
-
-                        <StackPanel Width="190" Margin="5">
-                            <TextBlock Text="Изменить статус заказа"
-                                       Margin="0,0,0,4"/>
-
-                            <ComboBox x:Name="StatusComboBox"
-                                      Height="32"
-                                      DisplayMemberPath="Name"/>
+                    <WrapPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <StackPanel Width="190" Margin="5" VerticalAlignment="Bottom">
+                            <TextBlock Text="Изменить статус заказа" Foreground="{DynamicResource ForegroundBrush}" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="StatusComboBox" Height="32" DisplayMemberPath="Name"/>
                         </StackPanel>
 
-                        <Button Content="Сохранить статус"
-                                Width="155"
-                                Height="32"
-                                Margin="5,22,5,5"
-                                Click="ChangeStatus_Click"/>
-
-                        <Button Content="Обновить заказы"
-                                Width="145"
-                                Height="32"
-                                Margin="5,22,5,5"
-                                Click="RefreshOrders_Click"/>
+                        <Button Content="Сохранить статус" Width="155" Height="32" Margin="5,20,5,5" Click="ChangeStatus_Click"/>
+                        <Button Content="Обновить заказы" Width="145" Height="32" Margin="5,20,5,5" Click="RefreshOrders_Click"/>
                     </WrapPanel>
                 </Grid>
             </TabItem>
