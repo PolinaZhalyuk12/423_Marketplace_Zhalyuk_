@@ -1,9 +1,3 @@
-/* PINK DREAM MARKET — полное создание новой базы данных
-   SQL Server / SSMS. Если база с таким именем уже существует, скрипт остановится,
-   чтобы случайно не удалить существующие данные.
-   Демонстрационные логины: admin1, seller1, buyer1; пароль Pink1234
-   Пароль хранится в SHA1 — так устроена исходная версия приложения.
-*/
 USE [master];
 GO
 IF DB_ID(N'DB_Marketplace_ZhalyukPolina') IS NOT NULL
@@ -90,13 +84,11 @@ CREATE TABLE dbo.Review(
 GO
 INSERT dbo.Role(Name) VALUES (N'Admin'),(N'Seller'),(N'Buyer');
 INSERT dbo.OrderStatus(Name) VALUES (N'Новый'),(N'В обработке'),(N'Отправлен'),(N'Доставлен'),(N'Отменён');
-/* SHA1 от Pink1234 — демонстрационные учётные записи трёх ролей. */
 INSERT dbo.[User]([Login],[Password],RoleID,FIO,Email,Phone)
 VALUES
 (N'admin1',N'B5C0765B6152F1B83D87CA8101D35C92EC1094F1',1,N'Администратор Pink Dream',N'admin@pinkdream.local',NULL),
 (N'seller1',N'B5C0765B6152F1B83D87CA8101D35C92EC1094F1',2,N'Продавец Pink Dream',N'seller@pinkdream.local',NULL),
 (N'buyer1',N'B5C0765B6152F1B83D87CA8101D35C92EC1094F1',3,N'Покупатель Pink Dream',N'buyer@pinkdream.local',NULL);
-/* Категории каталога — только тематика Pink Dream Market. */
 INSERT dbo.Category(Name,ParentID) VALUES
 (N'Куклы Monster High',NULL),
 (N'Аниме-фигурки',NULL),
@@ -126,14 +118,14 @@ VALUES
 (N'Кукла Monster High Frankie Stein',N'Коллекционная кукла.',5190,5,@Dolls,@Seller,N'/res/images/frankie.png'),
 (N'Кукла Monster High Cleo de Nile',N'Коллекционная кукла с тематическими аксессуарами.',5390,4,@Dolls,@Seller,N'/res/images/cleo.png'),
 (N'Кукла Monster High Lagoona Blue',N'Кукла из вселенной Monster High.',4990,7,@Dolls,@Seller,N'/res/images/lagoona.png'),
-(N'Набор одежды для Monster High',N'Дополнительный комплект одежды для кукол подходящего размера.',890,15,@Dolls,@Seller,N'/res/images/box.png'),
+(N'Набор одежды для Monster High',N'Дополнительный комплект одежды для кукол подходящего размера.',890,15,@Dolls,@Seller,N'/res/images/operetta.png'),
 (N'Подставка для коллекционной куклы',N'Подставка для размещения куклы на полке.',490,20,@Dolls,@Seller,N'/res/images/podstavka.png'),
 (N'Аниме-фигурка Nezuko Kamado',N'Декоративная фигурка персонажа.',2490,7,@Anime,@Seller,N'/res/images/nezuko.png'),
 (N'Аниме-фигурка Sailor Moon',N'Коллекционная фигурка в тематическом образе.',2790,5,@Anime,@Seller,N'/res/images/sailor.png'),
 (N'Аниме-фигурка Gojo Satoru',N'Фигурка для коллекционной полки.',3190,6,@Anime,@Seller,N'/res/images/gojo.png'),
 (N'Аниме-фигурка Anya Forger',N'Декоративная фигурка персонажа.',1890,9,@Anime,@Seller,N'/res/images/anya.png'),
 (N'Аниме-фигурка Hatsune Miku',N'Фигурка в сценическом образе.',2990,4,@Anime,@Seller,N'/res/images/miku.png'),
-(N'Мини-фигурка аниме-персонажа',N'Небольшая фигурка-сюрприз.',690,20,@Anime,@Seller,N'/res/images/mini.png'),
+(N'Мини-фигурка аниме-персонажа',N'Небольшая фигурка-сюрприз.',690,20,@Anime,@Seller,N'/res/images/box.png'),
 (N'Манхва «Истинная красота»',N'Печатное издание. Уточняйте том и издательство.',990,10,@Books,@Seller,N'/res/images/beauty.png'),
 (N'Манхва «Однажды я стала принцессой»',N'Фэнтези-история в печатном формате.',1390,7,@Books,@Seller,N'/res/images/isekai.png'),
 (N'Манхва «Белая кровь»',N'Печатное издание. Уточняйте том.',1190,12,@Books,@Seller,N'/res/images/blood.png'),
@@ -141,7 +133,7 @@ VALUES
 (N'Манхва «Берегись этой чертовки!»',N'Фэнтези и романтика.',1290,6,@Books,@Seller,N'/res/images/chertovka.png'),
 (N'Манхва «Папа, я не хочу выходить замуж»',N'Романтическое фэнтези.',1190,9,@Books,@Seller,N'/res/images/default.png'),
 (N'Прозрачная закладка для манхвы',N'Декоративная закладка для книг.',190,30,@Books,@Seller,N'/res/images/default.png'),
-(N'Пижама хлопковая Pink Clouds',N'Мягкий комплект для сна. Размеры уточняйте.',2490,14,@Sleep,@Seller,N'/res/images/default.jpg'),
+(N'Пижама хлопковая Pink Clouds',N'Мягкий комплект для сна. Размеры уточняйте.',2490,14,@Sleep,@Seller,N'/res/images/default.png'),
 (N'Пижама сатиновая Rose',N'Комплект из рубашки и брюк.',3290,9,@Sleep,@Seller,N'/res/images/heart.png'),
 (N'Пижама с принтом сердечки',N'Комплект для дома и сна.',2190,11,@Sleep,@Seller,N'/res/images/heart.png'),
 (N'Пижама Lavender Dream',N'Домашний комплект.',2690,8,@Sleep,@Seller,N'/res/images/default.png'),
@@ -153,11 +145,11 @@ VALUES
 (N'Стеклянная чашка с двойными стенками',N'Чашка для горячих и холодных напитков.',990,9,@Tea,@Seller,N'/res/images/cup.png'),
 (N'Набор чайных ложек Rose',N'Набор из четырёх чайных ложек.',590,15,@Tea,@Seller,N'/res/images/cup1.png'),
 (N'Парфюмерная вода Floral Day',N'Цветочный аромат. Объём уточняйте.',2490,5,@Scent,@Seller,N'/res/images/lemon.png'),
-(N'Парфюмерная вода Vanilla Cloud',N'Ванильный аромат. Объём уточняйте.',2790,4,@Scent,@Seller,N'/res/images/Sabrina_Carpenter_Sweet_Tooth_Cherry_Baby.jpg'),
-(N'Мист для тела Cherry Bloom',N'Ароматический мист для тела.',990,10,@Scent,@Seller,N'/res/images/sabrina.png'),
-(N'Парфюмированный набор миниатюр',N'Набор миниатюр ароматов.',1890,6,@Scent,@Seller,N'/res/images/mini.png'),
+(N'Парфюмерная вода Vanilla Cloud',N'Ванильный аромат. Объём уточняйте.',2790,4,@Scent,@Seller,N'/res/images/Sabrinacherry.jpg'),
+(N'Мист для тела Cherry Bloom',N'Ароматический мист для тела.',990,10,@Scent,@Seller,N'/res/images/sabrina.jpg'),
+(N'Парфюмированный набор миниатюр',N'Набор миниатюр ароматов.',1890,6,@Scent,@Seller,N'/res/images/mini.jpg'),
 (N'Набор заколок с бантиками',N'Декоративные заколки для волос.',390,25,@Acc,@Seller,N'/res/images/default.png'),
-(N'Браслет с подвеской-сердцем',N'Аксессуар на каждый день.',590,16,@Acc,@Seller,N'/res/images/default.png'),
+(N'Браслет с подвеской-сердцем',N'Аксессуар на каждый день.',590,16,@Acc,@Seller,N'/res/images/heart.png'),
 (N'Серьги-звёздочки',N'Серьги в форме звёзд.',690,12,@Acc,@Seller,N'/res/images/default.png'),
 (N'Колье с жемчужными бусинами',N'Колье с жемчужными бусинами.',890,8,@Acc,@Seller,N'/res/images/default.png'),
 (N'Набор пастельных маркеров',N'Маркеры для заметок и конспектов.',490,20,@Paper,@Seller,N'/res/images/default.png'),
