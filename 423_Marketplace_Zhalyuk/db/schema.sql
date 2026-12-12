@@ -149,7 +149,7 @@ VALUES
 (N'Мист для тела Cherry Bloom',N'Ароматический мист для тела.',990,10,@Scent,@Seller,N'/res/images/sabrina.jpg'),
 (N'Парфюмированный набор миниатюр',N'Набор миниатюр ароматов.',1890,6,@Scent,@Seller,N'/res/images/mini.jpg'),
 (N'Набор заколок с бантиками',N'Декоративные заколки для волос.',390,25,@Acc,@Seller,N'/res/images/default.png'),
-(N'Браслет с подвеской-сердцем',N'Аксессуар на каждый день.',590,16,@Acc,@Seller,N'/res/images/heart.png'),
+(N'Браслет с подвеской-сердцем',N'Аксессуар на каждый день.',590,16,@Acc,@Seller,N'/res/images/default.png'),
 (N'Серьги-звёздочки',N'Серьги в форме звёзд.',690,12,@Acc,@Seller,N'/res/images/default.png'),
 (N'Колье с жемчужными бусинами',N'Колье с жемчужными бусинами.',890,8,@Acc,@Seller,N'/res/images/default.png'),
 (N'Набор пастельных маркеров',N'Маркеры для заметок и конспектов.',490,20,@Paper,@Seller,N'/res/images/default.png'),
